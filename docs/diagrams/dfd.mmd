@@ -1,0 +1,25 @@
+flowchart TB
+    subgraph field["Зона поля"]
+        sensor["Емулятор mannequin-01"]
+    end
+    subgraph exchange["Зона обміну"]
+        broker["Mosquitto · 8883"]
+    end
+    subgraph platform["Зона платформи"]
+        verifier["Перевіряльник"]
+        ditto["Eclipse Ditto"]
+        history["Історик"]
+        influx["InfluxDB"]
+        web["Вебпроксі"]
+    end
+    subgraph users["Зона користувачів"]
+        ui["Вебподання і 3D-сцена"]
+    end
+    sensor -->|"П1 · підписана телеметрія · mTLS"| broker
+    broker -->|"П2 · telemetry · mTLS"| verifier
+    verifier -->|"П3 · verified · mTLS"| broker
+    broker -->|"П4 · verified · mTLS"| ditto
+    ditto -->|"П5 · зміни стану · SSE"| history
+    ditto -->|"П6а · стан і зміни"| web
+    web -->|"П6б · HTTP і SSE"| ui
+    history -->|"П7 · запис історії · HTTP"| influx

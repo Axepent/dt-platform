@@ -1,4 +1,4 @@
-"""Публікує знімки стану манекена через MQTT і записує їх у results/source.csv."""
+"""Публікує підписані знімки стану манекена і записує вихідні дані в CSV."""
 
 import argparse
 import csv
@@ -9,8 +9,7 @@ from pathlib import Path
 import re
 import time
 
-import paho.mqtt.client as mqtt
-
+from secure import connect, first_seq, load_key, sign
 from sensor_emulator import SensorEmulator
 
 
@@ -76,11 +75,12 @@ def main():
         parser.error("--count має бути невід’ємним")
 
     topic = f"pzks/{args.name}/telemetry"
-    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+    client = None
     sent = 0
     try:
-        client.connect("127.0.0.1", 1883)
-        client.loop_start()
+        key = load_key(args.name)
+        start_seq = first_seq()
+        client = connect(args.name)
         SOURCE_CSV.parent.mkdir(parents=True, exist_ok=True)
         print(f"Публікація в {topic}, QoS 1. Ctrl+C — зупинка.", flush=True)
         with SOURCE_CSV.open("w", encoding="utf-8", newline="") as file:
@@ -88,15 +88,20 @@ def main():
             writer.writeheader()
             started = time.monotonic()
             for elapsed, payload in frames(args.name, args.rate):
-                time.sleep(max(0.0, started + elapsed - time.monotonic()))
-                message = {"seq": sent + 1, "ts": time.time_ns() // 1_000_000, **payload}
-                info = client.publish(topic, json.dumps(message, separators=(",", ":")), qos=1)
+                time.sleep(max(0.0, elapsed - (time.monotonic() - started)))
+                message = {
+                    "seq": start_seq + sent + 1,
+                    "ts": time.time_ns() // 1_000_000,
+                    **payload,
+                }
+                signed = sign(key, topic, message)
+                info = client.publish(topic, json.dumps(signed, separators=(",", ":")), qos=1)
                 info.wait_for_publish(timeout=5)
                 if not info.is_published():
                     raise RuntimeError(f"Брокер не підтвердив повідомлення seq={message['seq']}")
                 writer.writerow({
-                    key: json.dumps(value) if isinstance(value, bool) else value
-                    for key, value in message.items()
+                    field: json.dumps(value) if isinstance(value, bool) else value
+                    for field, value in message.items()
                 })
                 file.flush()
                 sent += 1
@@ -107,8 +112,9 @@ def main():
     except (OSError, RuntimeError, ValueError) as error:
         parser.exit(1, f"Помилка MQTT або CSV: {error}\n")
     finally:
-        client.disconnect()
-        client.loop_stop()
+        if client is not None:
+            client.disconnect()
+            client.loop_stop()
     print(f"Підтверджено брокером і записано у CSV: {sent}")
 
 

@@ -1,0 +1,13 @@
+# Пристрої пишуть лише у власні топіки.
+user mannequin-01
+topic write pzks/mannequin-01/telemetry
+
+user mannequin-02
+topic write pzks/mannequin-02/telemetry
+
+user verifier
+topic read pzks/+/telemetry
+topic write pzks/+/verified
+
+user ditto
+topic read pzks/+/verified

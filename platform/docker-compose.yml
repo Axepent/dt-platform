@@ -8,9 +8,13 @@ include:
 services:
   mosquitto:
     image: eclipse-mosquitto:2
-    ports: ["127.0.0.1:1883:1883"]
+    ports: ["127.0.0.1:8883:8883"]
     volumes:
       - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./acl:/mosquitto/config/acl:ro
+      - ./certs/ca.crt:/mosquitto/certs/ca.crt:ro
+      - ./certs/server.crt:/mosquitto/certs/server.crt:ro
+      - ./certs/server.key:/mosquitto/certs/server.key:ro
 
   web:
     image: nginx:1.27-alpine

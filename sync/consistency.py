@@ -33,14 +33,14 @@ BOOL_FIELDS = {"lim", "est"}
 
 def source():
     samples = {}
-    with (RESULTS / "source.csv").open(encoding="utf-8-sig", newline="") as file:
+    with (RESULTS / "source-live.csv").open(encoding="utf-8-sig", newline="") as file:
         for row in csv.DictReader(file):
             key = (int(row["seq"]), int(row["ts"]))
             if key in samples:
-                raise ValueError(f"Дубль відліку в source.csv: {key}")
+                raise ValueError(f"Дубль відліку в source-live.csv: {key}")
             samples[key] = row
     if not samples:
-        raise ValueError("У results/source.csv немає відліків")
+        raise ValueError("У results/source-live.csv немає відліків")
     return samples
 
 

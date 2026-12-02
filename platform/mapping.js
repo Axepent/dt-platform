@@ -1,7 +1,7 @@
 // Перетворює знімок MQTT на одну команду Ditto для всіх функціональних блоків.
 function mapToDittoProtocolMsg(headers, textPayload, bytePayload, contentType) {
     var topic = headers["mqtt.topic"] || "";
-    var match = /^pzks\/([A-Za-z0-9_-]+)\/telemetry$/.exec(topic);
+    var match = /^pzks\/([A-Za-z0-9_-]+)\/verified$/.exec(topic);
     if (!match) {
         return null;
     }

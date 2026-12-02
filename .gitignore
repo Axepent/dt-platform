@@ -4,3 +4,11 @@ platform/ditto/
 /scene/tiles/
 /session/node_modules/
 /results/source-live.csv
+
+/platform/certs/
+/platform/.pki.*/
+/security/keys/
+/emulator/seq.txt
+/emulator/seq.tmp
+__pycache__/
+.pytest_cache/
