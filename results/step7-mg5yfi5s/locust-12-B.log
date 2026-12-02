@@ -1,0 +1,22 @@
+[2026-12-03 01:05:43,243] Lap-Axe/INFO/locust.main: Starting Locust 2.47.0
+[2026-12-03 01:05:43,244] Lap-Axe/INFO/locust.runners: Shape test starting.
+[2026-12-03 01:05:43,244] Lap-Axe/INFO/locust.runners: Shape worker starting
+[2026-12-03 01:05:43,244] Lap-Axe/INFO/locust.runners: Shape test updating to 1 users at 100.00 spawn rate
+[2026-12-03 01:05:43,258] Lap-Axe/INFO/locust.runners: Ramping to 1 users at a rate of 100.00 per second
+[2026-12-03 01:05:43,259] Lap-Axe/INFO/locust.runners: All users spawned: {"Gateway": 1} (1 total users)
+[2026-12-03 01:06:26,551] Lap-Axe/INFO/locust.runners: Shape test stopping
+[2026-12-03 01:06:26,710] Lap-Axe/INFO/locust.main: Shape test completed, shutting down
+[2026-12-03 01:06:26,710] Lap-Axe/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+MQTT     publish                                                                          207     0(0.00%) |      2       1       4      2 |    4.80        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       207     0(0.00%) |      2       1       4      2 |    4.80        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+MQTT     publish                                                                                 2      2      3      3      3      4      4      5      5      5      5    207
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              2      2      3      3      3      4      4      5      5      5      5    207
+
